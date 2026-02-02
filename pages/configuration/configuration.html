@@ -1,0 +1,116 @@
+<div class="integrations-container">
+    <!-- Website Configuration Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-global-line"></i> Website Configuration</h2>
+        </div>
+        
+        <div class="website-config-area">
+            <div class="website-selection">
+                <label for="website-selector-configuration">Select Scraped Website:</label>
+                <div class="select-group">
+                    <select id="website-selector-configuration" class="website-selector">
+                        <option value="">Loading websites...</option>
+                    </select>
+                    <button class="btn btn-primary" id="apply-website-config">
+                        <i class="ri-check-line"></i>
+                        Apply
+                    </button>
+                </div>
+            </div>
+
+            <div class="theme-selection" id="theme-selection-area" style="display: none;">
+                <div class="theme-header">
+                    <h3><i class="ri-palette-line"></i> Choose SDK Theme Style</h3>
+                    <p>Select how you want your chatbot to look and feel</p>
+                </div>
+
+                <div class="theme-options-vertical">
+                    <!-- Default Theme - Top -->
+                    <div class="theme-card" data-theme="default">
+                        <div class="theme-card-preview">
+                            <div class="theme-preview default-theme">
+                                <div class="theme-preview-header">
+                                    <div class="header-title">ChatFlow AI</div>
+                                    <div class="header-close">×</div>
+                                </div>
+                                <div class="theme-preview-content">
+                                    <div class="theme-preview-bubble bot">Hi! How can I help you?</div>
+                                    <div class="theme-preview-bubble user">Hello there!</div>
+                                </div>
+                                <div class="theme-preview-input">
+                                    <div class="input-field">Ask me anything...</div>
+                                    <div class="send-button">→</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-card-content">
+                            <div class="theme-card-header">
+                                <h4><i class="ri-brush-line"></i> Default Theme</h4>
+                                <div class="theme-badge default">Universal</div>
+                            </div>
+                            <p>Clean, professional design that works perfectly on any website. Uses our signature blue color scheme.</p>
+                            <div class="theme-colors-showcase">
+                                <div style="display: flex; align-items: center; margin-bottom: 4px; font-size: 0.85rem; width: 100%; clear: both;">
+                                    <div class="color-dot" style="background: #667eea; margin-right: 8px; flex-shrink: 0;" title="Primary: #667eea"></div>
+                                    <span style="color: #64748b;"><strong>Primary:</strong> #667eea</span>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 4px; font-size: 0.85rem; width: 100%; clear: both;">
+                                    <div class="color-dot" style="background: #f1f3f5; margin-right: 8px; flex-shrink: 0;" title="Background: #f1f3f5"></div>
+                                    <span style="color: #64748b;"><strong>Background:</strong> #f1f3f5</span>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 4px; font-size: 0.85rem; width: 100%; clear: both;">
+                                    <div class="color-dot" style="background: #333333; margin-right: 8px; flex-shrink: 0;" title="Text: #333333"></div>
+                                    <span style="color: #64748b;"><strong>Text:</strong> #333333</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Website Theme - Bottom -->
+                    <div class="theme-card" data-theme="website">
+                        <div class="theme-card-preview">
+                            <div class="theme-preview website-theme" id="website-theme-preview">
+                                <div class="theme-preview-header">
+                                    <div class="header-title">ChatFlow AI</div>
+                                    <div class="header-close">×</div>
+                                </div>
+                                <div class="theme-preview-content">
+                                    <div class="theme-preview-bubble bot">Hi! How can I help you?</div>
+                                    <div class="theme-preview-bubble user">Hello there!</div>
+                                </div>
+                                <div class="theme-preview-input">
+                                    <div class="input-field">Ask me anything...</div>
+                                    <div class="send-button">→</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-card-content">
+                            <div class="theme-card-header">
+                                <h4><i class="ri-magic-line"></i> Website Theme</h4>
+                                <div class="theme-badge website" id="theme-status-badge">Auto-Match</div>
+                            </div>
+                            <p>Automatically extracts and matches your website's colors, creating a seamless brand experience.</p>
+                            <div class="theme-colors-showcase" id="theme-colors-preview">
+                                <!-- Dynamic colors will be populated by JavaScript -->
+                            </div>
+                            <div class="theme-extraction-status" id="theme-extraction-status">
+                                <span class="status-text">Select a website above to extract theme colors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apply Button -->
+                <div class="theme-apply-section">
+                    <button class="theme-apply-btn" id="apply-theme-btn" disabled>
+                        <i class="ri-check-line"></i>
+                        Apply Selected Theme
+                    </button>
+                    <p class="theme-apply-note">Click to generate the SDK code with your selected theme</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div> 

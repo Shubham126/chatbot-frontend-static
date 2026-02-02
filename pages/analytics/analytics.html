@@ -1,0 +1,290 @@
+<div class="analytics-dashboard">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>SEO Analytics Dashboard</h1>
+                <p>Comprehensive insights and performance metrics for your website</p>
+            </div>
+            <div class="header-controls">
+                <div class="site-selector">
+                    <label for="siteSelect">Website:</label>
+                    <div class="select-wrapper">
+                        <select id="siteSelect" class="site-dropdown">
+                            <option value="">Select a website...</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-container" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Analyzing website data...</p>
+    </div>
+
+    <!-- No Data State -->
+    <div id="noDataState" class="no-data-container">
+        <div class="no-data-content">
+            <div class="no-data-icon">📊</div>
+            <h3>No Websites Found</h3>
+            <p>Start by scraping your first website to see comprehensive SEO insights here.</p>
+            <button class="cta-button" onclick="window.location.href='/'">
+                🌐 Scrape Your First Website
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div id="dashboardContent" class="dashboard-content" style="display: none;">
+        
+        <!-- Hero Chart Section -->
+        <div class="hero-chart-section">
+            <div class="chart-header">
+                <h2>Organic Traffic Overview</h2>
+                <div class="chart-controls">
+                    <div class="metric-selector">
+                        <button class="metric-btn active" data-metric="traffic">Traffic</button>
+                        <button class="metric-btn" data-metric="keywords">Keywords</button>
+                        <button class="metric-btn" data-metric="rankings">Rankings</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-chart-container">
+                <canvas id="heroChart"></canvas>
+            </div>
+        </div>
+
+        <!-- KPI Cards Overview -->
+        <div class="kpi-overview">
+            <div class="kpi-card site-status">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <div class="kpi-title">Site Status</div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-main">
+                        <span id="siteStatus" class="status-indicator online">Online</span>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="statusSparkline" width="100" height="20"></canvas>
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator positive">99.9% uptime</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card keywords">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="kpi-title">Ranking Keywords</div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-main">
+                        <span id="keywordCount" class="kpi-number">--</span>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="keywordsSparkline" width="100" height="20"></canvas>
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator positive">+12% this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card backlinks">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </div>
+                    <div class="kpi-title">Backlinks</div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-main">
+                        <span id="backlinkCount" class="kpi-number">--</span>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="backlinksSparkline" width="100" height="20"></canvas>
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator positive">+8 new this week</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card pages">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="kpi-title">Indexed Pages</div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-main">
+                        <span id="pagesCount" class="kpi-number">--</span>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="pagesSparkline" width="100" height="20"></canvas>
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator neutral">No change</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analytics Grid -->
+        <div class="analytics-grid">
+            
+            <!-- Domain Authority & Metrics -->
+            <div class="analytics-card domain-metrics-card">
+                <div class="card-header">
+                    <h3>Domain Authority & Metrics</h3>
+                </div>
+                <div class="card-content">
+                    <div class="metrics-grid">
+                        <div class="metric-gauge">
+                            <div class="gauge-container">
+                                <canvas id="daGauge" width="120" height="120"></canvas>
+                                <div class="gauge-label">Domain Authority</div>
+                                <div class="gauge-value" id="daValue">--</div>
+                            </div>
+                        </div>
+                        <div class="metric-gauge">
+                            <div class="gauge-container">
+                                <canvas id="spamGauge" width="120" height="120"></canvas>
+                                <div class="gauge-label">Spam Score</div>
+                                <div class="gauge-value" id="spamValue">--</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Page Rank</div>
+                            <div class="metric-value" id="pageRank">--</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Total Links</div>
+                            <div class="metric-value" id="totalLinks">--</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Unique Links</div>
+                            <div class="metric-value" id="uniqueLinks">--</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">SEO Rank</div>
+                            <div class="metric-value" id="seoRank">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Performing Keywords -->
+            <div class="analytics-card keywords-card">
+                <div class="card-header">
+                    <h3>Top Performing Keywords</h3>
+                </div>
+                <div class="card-content">
+                    <div class="keywords-table">
+                        <div class="table-header">
+                            <div class="col-keyword">Keyword</div>
+                            <div class="col-position">Position</div>
+                            <div class="col-volume">Search Volume</div>
+                            <div class="col-traffic">Traffic</div>
+                        </div>
+                        <div id="keywordsTableBody" class="table-body">
+                            <div class="loading-placeholder">Loading keywords...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Backlinks -->
+            <div class="analytics-card backlinks-card">
+                <div class="card-header">
+                    <h3>Top Backlinks</h3>
+                </div>
+                <div class="card-content">
+                    <div class="backlinks-list" id="backlinksList">
+                        <div class="loading-placeholder">Loading backlinks...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Pages -->
+            <div class="analytics-card pages-card">
+                <div class="card-header">
+                    <h3>Top Performing Pages</h3>
+                </div>
+                <div class="card-content">
+                    <div class="pages-table">
+                        <div class="table-header">
+                            <div class="col-url">Page URL</div>
+                            <div class="col-traffic">Traffic</div>
+                            <div class="col-keywords">Keywords</div>
+                        </div>
+                        <div id="pagesTableBody" class="table-body">
+                            <div class="loading-placeholder">Loading pages...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Opportunities -->
+            <div class="analytics-card opportunities-card">
+                <div class="card-header">
+                    <h3>Growth Opportunities</h3>
+                </div>
+                <div class="card-content">
+                    <div class="opportunities-grid" id="opportunitiesList">
+                        <div class="loading-placeholder">Analyzing opportunities...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyword Suggestions -->
+            <div class="analytics-card suggestions-card">
+                <div class="card-header">
+                    <h3>Keyword Opportunities</h3>
+                </div>
+                <div class="card-content">
+                    <div class="suggestions-list" id="suggestionsList">
+                        <div class="loading-placeholder">Generating suggestions...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="error-container" style="display: none;">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <h3>Unable to Load Data</h3>
+            <p id="errorMessage">There was an error loading the analytics data.</p>
+            <button class="retry-button" onclick="retryLoad()">🔄 Retry</button>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,329 @@
+<div class="integrations-container">
+    <!-- Website Selection Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-global-line"></i> Website Selection</h2>
+            <p>Select which scraped website to use for your chatbot integration</p>
+        </div>
+        
+        <div class="website-config-area">
+            <div class="website-selection">
+                <label for="website-selector-integration">Select Scraped Website:</label>
+                <div class="select-group">
+                    <select id="website-selector-integration" class="website-selector">
+                        <option value="">Loading websites...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Key Management Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-key-2-line"></i> API Key Management</h2>
+        </div>
+        
+        <div class="api-key-area">
+            <div class="api-key-status" id="api-key-status">
+                <div class="loading-spinner" id="api-key-loading">
+                    <i class="ri-loader-4-line"></i>
+                    <span>Loading API key...</span>
+                </div>
+                
+                <div class="no-api-key" id="no-api-key" style="display: none;">
+                    <div class="api-key-display">
+                        <div class="api-key-header">
+                            <label>Your API Key:</label>
+                            <div class="api-key-header-actions">
+                                <button class="btn btn-primary btn-mini" id="generate-api-key-btn">
+                                    <i class="ri-add-line"></i>
+                                    Generate
+                                </button>
+                            </div>
+                        </div>
+                        <div class="api-key-input-group">
+                            <input type="password" id="api-key-value-empty" placeholder="No API key generated" readonly disabled>
+                            <button class="btn btn-icon" id="toggle-api-key-visibility-empty" title="Show/Hide API Key" disabled>
+                                <i class="ri-eye-line"></i>
+                            </button>
+                            <button class="btn btn-icon" id="copy-api-key-empty" title="Copy API Key" disabled>
+                                <i class="ri-file-copy-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="has-api-key" id="has-api-key" style="display: none;">
+                    <div class="api-key-display">
+                        <div class="api-key-header">
+                            <label>Your API Key:</label>
+                            <div class="api-key-header-actions">
+                                <button class="btn btn-secondary btn-mini" id="regenerate-api-key-btn">
+                                    <i class="ri-refresh-line"></i>
+                                    Regenerate
+                                </button>
+                                <button class="btn btn-danger btn-mini" id="revoke-api-key-btn">
+                                    <i class="ri-delete-bin-line"></i>
+                                    Revoke
+                                </button>
+                            </div>
+                        </div>
+                        <div class="api-key-input-group">
+                            <input type="password" id="api-key-value" readonly>
+                            <button class="btn btn-icon" id="toggle-api-key-visibility" title="Show/Hide API Key">
+                                <i class="ri-eye-line"></i>
+                            </button>
+                            <button class="btn btn-icon" id="copy-api-key" title="Copy API Key">
+                                <i class="ri-file-copy-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDK Integration Guide Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-code-s-slash-line"></i> SDK Integration Guide</h2>
+        </div>
+        
+        <div class="integration-guide-area">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Include the SDK Script</h3>
+                    <p>Add the ChatFlow AI SDK script to your HTML page. Place this script tag before the closing &lt;/body&gt; tag:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML</span>
+                            <button class="btn btn-icon copy-code" data-target="sdk-script">
+                                <i class="ri-file-copy-line"></i>
+                            </button>
+                        </div>
+                        <pre id="sdk-script"><code>&lt;script src="http://localhost:3000/chatbot-sdk/dist/chatbot-sdk.js" 
+        data-api-key="YOUR_API_KEY_HERE"&gt;&lt;/script&gt;</code></pre>
+                    </div>
+                    
+                    <div class="integration-note">
+                        <i class="ri-information-line"></i>
+                        <div>
+                            <strong>Note:</strong> The code above will update automatically based on your configuration choices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Basic HTML Test Page</h3>
+                    <p>Use this complete HTML template to test your SDK integration. Save as an HTML file and open in your browser:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML Test Page</span>
+                            <button class="btn btn-icon copy-code" data-target="test-html">
+                                <i class="ri-file-copy-line"></i>
+                            </button>
+                        </div>
+                        <pre id="test-html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;ChatFlow AI Test Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Test ChatFlow AI Test SDK Integration:&lt;/h1&gt;
+    &lt;!-- ChatFlow AI SDK --&gt;
+    &lt;script src="http://localhost:3000/chatbot-sdk/dist/chatbot-sdk.js" 
+            data-api-key="YOUR_API_KEY_HERE"&gt;
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    
+                    <div class="integration-note">
+                        <i class="ri-information-line"></i>
+                        <div>
+                            <strong>Usage:</strong> Save this as "test.html" and open it in your browser. Replace YOUR_API_KEY_HERE with your actual API key from the API Key Management section above.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Test Your Integration</h3>
+                    <p>Once implemented, test your chatbot to ensure it's working correctly.</p>
+                    <div class="test-checklist">
+                        <div class="checklist-item">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <span>Chatbot widget appears on the page</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <span>Widget opens when clicked</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <span>Messages are sent and received</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <span>Responses are relevant and helpful</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Troubleshooting Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-tools-line"></i> Troubleshooting</h2>
+        </div>
+        
+        <div class="troubleshooting-area">
+            <div class="trouble-item">
+                <div class="trouble-question">
+                    <div class="trouble-question-content">
+                        <div class="trouble-question-icon">
+                            <i class="ri-close-circle-line"></i>
+                        </div>
+                        <div class="trouble-question-text">Chatbot widget doesn't appear</div>
+                    </div>
+                    <i class="ri-arrow-down-s-line trouble-chevron"></i>
+                </div>
+                <div class="trouble-answer">
+                    <ul>
+                        <li>Verify your API key is correct and active in the API Key Management section above</li>
+                        <li>Check browser console (F12) for JavaScript errors or failed network requests</li>
+                        <li>Ensure the SDK script is loaded properly by checking the Network tab in developer tools</li>
+                        <li>Verify your domain is allowed - contact support if you see CORS errors</li>
+                        <li>Try the <strong>Basic HTML Test Page</strong> from the integration guide to isolate the issue</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="trouble-item">
+                <div class="trouble-question">
+                    <div class="trouble-question-content">
+                        <div class="trouble-question-icon">
+                            <i class="ri-shield-cross-line"></i>
+                        </div>
+                        <div class="trouble-question-text">Chatbot shows "Authentication Error"</div>
+                    </div>
+                    <i class="ri-arrow-down-s-line trouble-chevron"></i>
+                </div>
+                <div class="trouble-answer">
+                    <ul>
+                        <li>Regenerate your API key using the <strong>Regenerate Key</strong> button above</li>
+                        <li>Update the <code>data-api-key</code> attribute in your script tag with the new key</li>
+                        <li>Clear browser cache and reload the page (Ctrl+F5 or Cmd+Shift+R)</li>
+                        <li>Ensure there are no extra spaces or characters in your API key</li>
+                        <li>Check that your API key hasn't been revoked or expired</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="trouble-item">
+                <div class="trouble-question">
+                    <div class="trouble-question-content">
+                        <div class="trouble-question-icon">
+                            <i class="ri-message-line"></i>
+                        </div>
+                        <div class="trouble-question-text">Messages not sending or receiving</div>
+                    </div>
+                    <i class="ri-arrow-down-s-line trouble-chevron"></i>
+                </div>
+                <div class="trouble-answer">
+                    <ul>
+                        <li>Check your internet connection and try refreshing the page</li>
+                        <li>Verify the ChatFlow service is operational (check our status page)</li>
+                        <li>Open browser developer tools (F12) and check the Network tab for failed requests</li>
+                        <li>Ensure your API key is still active and hasn't been revoked</li>
+                        <li>Try sending a simple test message like "Hello" to verify basic functionality</li>
+                        <li>Check if you have any ad blockers or firewall rules blocking the requests</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="trouble-item">
+                <div class="trouble-question">
+                    <div class="trouble-question-content">
+                        <div class="trouble-question-icon">
+                            <i class="ri-robot-line"></i>
+                        </div>
+                        <div class="trouble-question-text">Chatbot responses are not relevant or helpful</div>
+                    </div>
+                    <i class="ri-arrow-down-s-line trouble-chevron"></i>
+                </div>
+                <div class="trouble-answer">
+                    <ul>
+                        <li>Ensure you have selected the correct website in the <strong>Website Configuration</strong> section</li>
+                        <li>Verify that the website data was scraped properly from the dashboard</li>
+                        <li>Try asking more specific questions related to the content of your website</li>
+                        <li>Check if the scraped content is comprehensive and up-to-date</li>
+                        <li>Consider re-scraping your website if the content has changed significantly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="trouble-item">
+                <div class="trouble-question">
+                    <div class="trouble-question-content">
+                        <div class="trouble-question-icon">
+                            <i class="ri-smartphone-line"></i>
+                        </div>
+                        <div class="trouble-question-text">Chatbot not working on mobile devices</div>
+                    </div>
+                    <i class="ri-arrow-down-s-line trouble-chevron"></i>
+                </div>
+                <div class="trouble-answer">
+                    <ul>
+                        <li>Ensure your website is mobile-responsive and the chatbot widget isn't hidden</li>
+                        <li>Check if the chatbot widget is positioned correctly on mobile screens</li>
+                        <li>Test on different mobile browsers (Safari, Chrome, Firefox mobile)</li>
+                        <li>Verify there are no JavaScript errors specific to mobile devices</li>
+                        <li>Check if touch events are working properly for opening the chat widget</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Need Help Section -->
+    <div class="integration-section">
+        <div class="section-header">
+            <h2><i class="ri-customer-service-2-line"></i> Need Help?</h2>
+        </div>
+        
+        <div class="support-area">
+            <div class="support-card">
+                <i class="ri-book-open-line"></i>
+                <h3>Documentation</h3>
+                <p>Comprehensive guides and API reference</p>
+                <a href="#" class="btn btn-outline">View Docs</a>
+            </div>
+            
+            <div class="support-card">
+                <i class="ri-question-answer-line"></i>
+                <h3>FAQ</h3>
+                <p>Frequently asked questions and answers</p>
+                <a href="#" class="btn btn-outline">View FAQ</a>
+            </div>
+            
+            <div class="support-card">
+                <i class="ri-mail-line"></i>
+                <h3>Contact Support</h3>
+                <p>Get help from our technical support team</p>
+                <a href="mailto:support@chatflow.ai" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</div>
